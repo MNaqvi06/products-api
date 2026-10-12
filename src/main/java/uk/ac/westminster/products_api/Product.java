@@ -3,9 +3,19 @@ package uk.ac.westminster.products_api;
 public class Product {
 
     private Long id;
-    private String name;
-    private double price;
+    public void setId(Long id) {
+        this.id = id;
+    }
 
+    private String name;
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    private double price;
+    public void setPrice(double price){
+        this.price = price;
+    }
     public Product() {}
 
 
