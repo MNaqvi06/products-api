@@ -11,12 +11,16 @@ import java.util.List;
 
 public class ProductController {
 
-    @Autowired
-    private ProductService productService;
+
+    private final ProductService productService;
+
+    public ProductController(ProductService productService) {
+        this.productService = productService;}
 
     @GetMapping("/products/{id}")
     public Product getProductById(@PathVariable Long id){
-        return productService.getProductById(id).orElse(null);
+        return productService.findById(id)
+                .orElse(null);
     }
     @PostMapping("/products")
     public Product addProduct(@RequestBody DigitalProduct product) {
